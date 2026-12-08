@@ -41,3 +41,5 @@ Roles, PDF report export, web search, scanned-PDF OCR, embedding-based semantic 
 
 ## Important deployment note
 The default SQLite database path is `/tmp/plagiarism.db`. This is convenient for local testing, but Vercel serverless filesystem storage is temporary and should not be used for permanent user data. For a reliable public deployment, configure `DB_PATH` to a persistent mounted database only where supported, or migrate the database layer to a managed PostgreSQL service before relying on accounts, reference documents, or scan history in production.
+
+# Plagiarism_Detection_System
