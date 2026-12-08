@@ -18,7 +18,14 @@ BASE = Path(__file__).parent
 import os
 from pathlib import Path
 
-DB_PATH = Path(os.environ.get("DB_PATH", "/tmp/plagiarism.db"))
+BASE_DIR = Path(__file__).resolve().parent.parent
+BASE_DIR = Path(__file__).resolve().parent.parent
+
+if os.environ.get("VERCEL"):
+    DB_PATH = Path("/tmp/plagiarism.db")
+else:
+    DB_PATH = BASE_DIR / "plagiarism.db"
+DB_PATH.parent.mkdir(parents=True, exist_ok=True)
 MAX_BYTES = 10 * 1024 * 1024
 SESSION_DAYS = 7
 PASSWORD_ITERATIONS = 600_000
